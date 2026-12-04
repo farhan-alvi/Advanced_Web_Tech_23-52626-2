@@ -1,0 +1,154 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --background-color: #f1f5f9;
+    --card-color: #ffffff;
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+    --spacing: 20px;
+    --font-size: 16px;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: var(--font-size);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.dashboard-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+}
+
+.header-content h1 {
+    margin-bottom: 8px;
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.header-stats {
+    margin-top: 20px;
+}
+
+.dashboard-stats {
+    display: flex;
+    gap: var(--spacing);
+    margin: 30px 0;
+}
+
+.stat-badge {
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    flex: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+    color: var(--muted-color);
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.students-section h2 {
+    margin-bottom: 20px;
+}
+
+.student-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+}
+
+.student-card {
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-info h3 {
+    margin-bottom: 8px;
+}
+
+.student-info p {
+    margin-bottom: 5px;
+    color: var(--muted-color);
+}
+
+.student-courses {
+    margin-top: 20px;
+}
+
+.student-courses h4 {
+    margin-bottom: 12px;
+}
+
+.course-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.course-tag {
+    color: white;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .student-list {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats {
+        flex-direction: column;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+}
