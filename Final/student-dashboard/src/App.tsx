@@ -3,6 +3,7 @@ import DashboardHeader from "./components/DashboardHeader"
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import LoadingSpinner from "./components/LoadingSpinner"
+import SearchBar from "./components/SearchBar"
 import { students } from "./data/students"
 import type { Student } from "./types/student"
 
@@ -10,6 +11,7 @@ export default function App() {
 
     let [studentList, setStudentList] = useState<Student[]>([])
     let [loading, setLoading] = useState(true)
+    let [searchQuery, setSearchQuery] = useState("")
 
     useEffect(() => {
 
@@ -25,6 +27,15 @@ export default function App() {
         fetchStudents()
 
     }, [])
+
+    let filteredStudents = studentList.filter((student) => {
+
+        return (
+            student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            student.major.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+
+    })
 
     if (loading) {
         return <LoadingSpinner />
@@ -63,14 +74,29 @@ export default function App() {
 
                     <h2>Our Students</h2>
 
+                    <SearchBar
+                        searchQuery={searchQuery}
+                        setSearchQuery={setSearchQuery}
+                    />
+
                     <div className="student-list">
 
-                        {studentList.map((student) => (
-                            <StudentCard
-                                key={student.id}
-                                student={student}
-                            />
-                        ))}
+                        {filteredStudents.length > 0 ? (
+
+                            filteredStudents.map((student) => (
+                                <StudentCard
+                                    key={student.id}
+                                    student={student}
+                                />
+                            ))
+
+                        ) : (
+
+                            <p className="no-results">
+                                No students found!
+                            </p>
+
+                        )}
 
                     </div>
 
