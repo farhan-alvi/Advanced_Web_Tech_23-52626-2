@@ -278,6 +278,147 @@ body {
 }
 
 
+/* Favorite Button */
+
+.student-info {
+    position: relative;
+}
+
+.student-details {
+    flex: 1;
+}
+
+.favorite-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.favorite-button:hover {
+    background-color: #ffe4e6;
+    color: #e11d48;
+    transform: scale(1.1);
+}
+
+.favorite-button.active {
+    background-color: #ffe4e6;
+    color: #e11d48;
+}
+
+.favorite-button.active:hover {
+    background-color: #fecdd3;
+}
+
+
+
+
+/* Student Card Improvements */
+
+.student-card {
+    position: relative;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.10);
+    border-color: #cbd5e1;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.student-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-details h3 {
+    color: #1e293b;
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.student-details p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Favorite Button */
+
+.favorite-button {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    border: 1px solid #fecdd3 !important;
+    border-radius: 50% !important;
+    background-color: #fff1f2 !important;
+
+    color: #e11d48 !important;
+    cursor: pointer;
+    padding: 0;
+
+    transition: all 0.25s ease;
+}
+
+.favorite-button:hover {
+    background-color: #ffe4e6 !important;
+    border-color: #fb7185 !important;
+    transform: scale(1.12);
+}
+
+.favorite-button.active {
+    background-color: #ffe4e6 !important;
+    border-color: #fb7185 !important;
+}
+
+.favorite-button:focus-visible {
+    outline: 3px solid rgba(225, 29, 72, 0.25);
+    outline-offset: 3px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

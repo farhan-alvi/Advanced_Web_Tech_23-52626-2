@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react"
 import DashboardHeader from "./components/DashboardHeader"
 import StudentCard from "./components/StudentCard"
@@ -12,6 +13,7 @@ export default function App() {
     let [studentList, setStudentList] = useState<Student[]>([])
     let [loading, setLoading] = useState(true)
     let [searchQuery, setSearchQuery] = useState("")
+    let [favoriteStudentIds, setFavoriteStudentIds] = useState<string[]>([])
 
     useEffect(() => {
 
@@ -27,6 +29,30 @@ export default function App() {
         fetchStudents()
 
     }, [])
+
+    function updateFavoriteCount(studentId: string, isFavorite: boolean) {
+
+        if (isFavorite) {
+
+            setFavoriteStudentIds((previousIds) => {
+
+                if (previousIds.includes(studentId)) {
+                    return previousIds
+                }
+
+                return [...previousIds, studentId]
+
+            })
+
+        } else {
+
+            setFavoriteStudentIds((previousIds) =>
+                previousIds.filter((id) => id !== studentId)
+            )
+
+        }
+
+    }
 
     let filteredStudents = studentList.filter((student) => {
 
@@ -47,6 +73,7 @@ export default function App() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage and explore student information"
+                favoriteCount={favoriteStudentIds.length}
             />
 
             <main>
@@ -87,6 +114,10 @@ export default function App() {
                                 <StudentCard
                                     key={student.id}
                                     student={student}
+                                    isFavorite={favoriteStudentIds.includes(student.id)}
+                                    onFavoriteChange={(isFavorite) =>
+                                        updateFavoriteCount(student.id, isFavorite)
+                                    }
                                 />
                             ))
 
