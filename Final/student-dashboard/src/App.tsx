@@ -86,11 +86,15 @@ export default function App() {
 
                 <section className="students-section" id="students">
 
-                    <h2>Our Students</h2>
+                    <h2>Search Students</h2>
 
                     <SearchBar />
 
                     <SortControls />
+
+                    <h2 className="student-list-heading">
+                        Our Students
+                    </h2>
 
                     <div className="student-list">
 
@@ -111,7 +115,42 @@ export default function App() {
 
                 </section>
 
+{/* About Section */}
+
+<section className="about-section" id="about">
+
+    <h2>About Student Dashboard</h2>
+
+    <p>
+        Student Dashboard is a simple and interactive platform
+        designed to manage and explore student information.
+        It allows users to view student profiles, search and sort
+        students, manage favorites, and add or remove student records.
+    </p>
+
+    <p>
+        This application is developed using React, TypeScript,
+        Context API, and CSS as part of the Advanced Web Technologies
+        Lab project.
+    </p>
+
+</section>
+
+
+
             </main>
+
+
+<footer className="dashboard-footer">
+    <p>
+        © {new Date().getFullYear()} Student Dashboard. All rights reserved.
+    </p>
+
+    <p>
+        Developed as part of Advanced Web Technologies Lab
+    </p>
+</footer>
+
 
         </div>
     )

@@ -50,10 +50,10 @@ export default function StudentCard({ student }: StudentCardProps) {
             <div className="student-info">
 
                 <img
-                    src={student.avatar}
-                    alt={student.name}
-                    className="student-avatar"
-                />
+    src="https://www.gravatar.com/avatar/?d=mp&s=200"
+    alt="Default student avatar"
+    className="student-avatar"
+/>
 
                 <div className="student-details">
                     <h3>{student.name}</h3>

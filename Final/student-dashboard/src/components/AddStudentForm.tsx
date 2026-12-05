@@ -1,3 +1,4 @@
+
 import type React from "react"
 import { useEffect, useState } from "react"
 import { UserPlus } from "lucide-react"
@@ -48,7 +49,9 @@ export default function AddStudentForm() {
             newErrors.studentId = "Student ID is required"
         } else if (!/^\d+$/.test(studentId.trim())) {
             newErrors.studentId = "Student ID must contain numbers only"
-        } else if (studentList.some((student) => student.id === studentId.trim())) {
+        } else if (
+            studentList.some((student) => student.id === studentId.trim())
+        ) {
             newErrors.studentId = "This Student ID already exists"
         }
 
@@ -62,7 +65,11 @@ export default function AddStudentForm() {
 
         if (gpa.trim() === "") {
             newErrors.gpa = "GPA is required"
-        } else if (!Number.isFinite(numericGpa) || numericGpa < 0 || numericGpa > 4) {
+        } else if (
+            !Number.isFinite(numericGpa) ||
+            numericGpa < 0 ||
+            numericGpa > 4
+        ) {
             newErrors.gpa = "GPA must be between 0 and 4"
         }
 
@@ -91,16 +98,17 @@ export default function AddStudentForm() {
                 color: courseColors[index % courseColors.length]
             }))
 
-        // Create new student
+        // Create new student with a cartoon avatar
         let newStudent: Student = {
             name: name.trim(),
             id: studentId.trim(),
-            avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name.trim())}&background=2563a6&color=ffffff`,
+            avatar: "https://www.gravatar.com/avatar/?d=mp&s=200",
             gpa: numericGpa,
             major: major.trim(),
             courses: courseList
         }
 
+        // Add new student to global student list
         setStudentList((previousStudents) => [
             ...previousStudents,
             newStudent
@@ -114,6 +122,7 @@ export default function AddStudentForm() {
         setCourses("")
         setErrors({})
 
+        // Show success notification
         setSuccessMessage("Student added successfully!")
     }
 
@@ -141,6 +150,7 @@ export default function AddStudentForm() {
 
                     <div className="form-group">
                         <label htmlFor="studentName">Full Name</label>
+
                         <input
                             id="studentName"
                             type="text"
@@ -148,11 +158,15 @@ export default function AddStudentForm() {
                             value={name}
                             onChange={(event) => setName(event.target.value)}
                         />
-                        {errors.name && <p className="form-error">{errors.name}</p>}
+
+                        {errors.name && (
+                            <p className="form-error">{errors.name}</p>
+                        )}
                     </div>
 
                     <div className="form-group">
                         <label htmlFor="studentId">Student ID</label>
+
                         <input
                             id="studentId"
                             type="text"
@@ -160,11 +174,15 @@ export default function AddStudentForm() {
                             value={studentId}
                             onChange={(event) => setStudentId(event.target.value)}
                         />
-                        {errors.studentId && <p className="form-error">{errors.studentId}</p>}
+
+                        {errors.studentId && (
+                            <p className="form-error">{errors.studentId}</p>
+                        )}
                     </div>
 
                     <div className="form-group">
                         <label htmlFor="studentMajor">Major</label>
+
                         <input
                             id="studentMajor"
                             type="text"
@@ -172,11 +190,15 @@ export default function AddStudentForm() {
                             value={major}
                             onChange={(event) => setMajor(event.target.value)}
                         />
-                        {errors.major && <p className="form-error">{errors.major}</p>}
+
+                        {errors.major && (
+                            <p className="form-error">{errors.major}</p>
+                        )}
                     </div>
 
                     <div className="form-group">
                         <label htmlFor="studentGpa">GPA</label>
+
                         <input
                             id="studentGpa"
                             type="number"
@@ -187,11 +209,15 @@ export default function AddStudentForm() {
                             value={gpa}
                             onChange={(event) => setGpa(event.target.value)}
                         />
-                        {errors.gpa && <p className="form-error">{errors.gpa}</p>}
+
+                        {errors.gpa && (
+                            <p className="form-error">{errors.gpa}</p>
+                        )}
                     </div>
 
                     <div className="form-group full-width">
                         <label htmlFor="studentCourses">Courses</label>
+
                         <input
                             id="studentCourses"
                             type="text"
@@ -199,6 +225,7 @@ export default function AddStudentForm() {
                             value={courses}
                             onChange={(event) => setCourses(event.target.value)}
                         />
+
                         <p className="form-hint">
                             Separate multiple course names using commas.
                         </p>

@@ -123,7 +123,9 @@
     outline-offset: 3px;
 }
 
-/* Success Notification */
+/* ========================================
+   SUCCESS NOTIFICATION
+======================================== */
 
 .success-message {
     margin-bottom: 20px;
@@ -136,7 +138,9 @@
     font-weight: 600;
 }
 
-/* Student Card Action Buttons */
+/* ========================================
+   STUDENT CARD ACTION BUTTONS
+======================================== */
 
 .student-card-actions {
     display: flex;
@@ -165,7 +169,9 @@
     transform: translateY(-2px);
 }
 
-/* Dark Theme */
+/* ========================================
+   DARK THEME FORM STYLING
+======================================== */
 
 :root[data-theme="dark"] .add-student-section {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
@@ -188,9 +194,82 @@
     border-color: #c46a88;
 }
 
-/* Responsive Design */
+/* ========================================
+   SEARCH AND STUDENT SECTION
+======================================== */
+
+.students-section > h2 {
+    color: var(--text-color);
+    margin-bottom: 22px;
+}
+
+.students-section .student-list-heading {
+    margin-top: 42px;
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   SEARCH BAR - LIGHT THEME
+======================================== */
+
+:root[data-theme="light"] .search-box {
+    background-color: #ffffff !important;
+    border: 1px solid #dbe2ea;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+:root[data-theme="light"] .search-input {
+    background-color: transparent !important;
+    color: #1f2937 !important;
+}
+
+:root[data-theme="light"] .search-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* ========================================
+   SEARCH BAR - DARK THEME
+======================================== */
+
+:root[data-theme="dark"] .search-box {
+    background-color: #252d3d !important;
+    border: 1px solid #475569 !important;
+}
+
+:root[data-theme="dark"] .search-input {
+    background-color: transparent !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .search-input::placeholder {
+    color: #a1adbd !important;
+}
+
+/* ========================================
+   COURSE TAGS
+======================================== */
+
+.course-tag {
+    color: #111827 !important;
+    font-weight: 600;
+}
+
+/* ========================================
+   CARTOON STUDENT AVATARS
+======================================== */
+
+.student-avatar {
+    object-fit: cover;
+    background-color: #ffffff;
+    border: 3px solid #dbeafe;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
 @media (max-width: 700px) {
+
     .add-student-section {
         padding: 20px;
     }
@@ -209,5 +288,86 @@
 
     .student-card-actions {
         gap: 6px;
+    }
+
+    .students-section .student-list-heading {
+        margin-top: 30px;
+    }
+}
+
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about-section {
+    margin: 45px 0 25px;
+    padding: 28px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    color: var(--text-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.about-section h2 {
+    margin: 0 0 16px;
+    color: var(--text-color);
+    font-size: 23px;
+}
+
+.about-section p {
+    color: var(--muted-color);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+:root[data-theme="dark"] .about-section {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+
+
+/* ========================================
+   DASHBOARD FOOTER
+======================================== */
+
+.dashboard-footer {
+    margin-top: 50px;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #2563a6, #174477);
+    color: #ffffff;
+    text-align: center;
+    border-radius: 16px 16px 0 0;
+}
+
+.dashboard-footer p {
+    margin: 6px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #eaf2ff;
+}
+
+.dashboard-footer p:first-child {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Dark Theme */
+:root[data-theme="dark"] .dashboard-footer {
+    background: linear-gradient(135deg, #173454, #10263e);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .dashboard-footer {
+        margin-top: 35px;
+        padding: 22px 15px;
+    }
+
+    .dashboard-footer p {
+        font-size: 12px;
     }
 }

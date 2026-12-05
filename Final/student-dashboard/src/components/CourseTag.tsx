@@ -1,3 +1,4 @@
+
 import PropTypes from "prop-types"
 
 type CourseTagProps = {
@@ -5,22 +6,22 @@ type CourseTagProps = {
     color: string
 }
 
-function CourseTag({ courseName, color }: CourseTagProps) {
+export default function CourseTag({ courseName, color }: CourseTagProps) {
+
     return (
         <span
             className="course-tag"
-            style={{ backgroundColor: color }}
+            style={{
+                backgroundColor: color,
+                color: "#111827"
+            }}
         >
             {courseName}
         </span>
     )
 }
 
-const CourseTagWithProps = Object.assign(CourseTag, {
-    propTypes: {
-        courseName: PropTypes.string.isRequired,
-        color: PropTypes.string.isRequired
-    }
-})
-
-export default CourseTagWithProps
+CourseTag.propTypes = {
+    courseName: PropTypes.string.isRequired,
+    color: PropTypes.string.isRequired
+}
