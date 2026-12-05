@@ -588,7 +588,320 @@ body {
     .students-section h2 {
         font-size: 25px;
     }
+    
 }
+
+
+/* ========================================
+   GLOBAL LIGHT AND DARK THEME
+======================================== */
+
+/* Light Theme */
+
+:root {
+    --page-background: #f1f5f9;
+    --card-color: #ffffff;
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+    --input-background: #ffffff;
+    --header-background: #ffffff;
+}
+
+/* Dark Theme */
+
+:root[data-theme="dark"] {
+    --page-background: #0f172a;
+    --card-color: #1e293b;
+    --text-color: #f1f5f9;
+    --muted-color: #cbd5e1;
+    --border-color: #334155;
+    --input-background: #263449;
+    --header-background: #1e293b;
+}
+
+/* Apply Theme Globally */
+
+body {
+    background-color: var(--page-background);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dashboard-container {
+    background-color: var(--page-background);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header */
+
+.dashboard-header {
+    background-color: var(--header-background);
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+
+.dashboard-header h1 {
+    color: var(--text-color);
+}
+
+.dashboard-header p {
+    color: var(--muted-color);
+}
+
+/* Navigation */
+
+.navbar a {
+    color: var(--text-color);
+}
+
+/* Dashboard Statistics */
+
+.dashboard-stats > * {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+/* Student Section */
+
+.students-section h2 {
+    color: var(--text-color);
+}
+
+/* Student Cards */
+
+.student-card {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.student-details h3,
+.student-courses h4 {
+    color: var(--text-color);
+}
+
+.student-details p {
+    color: var(--muted-color);
+}
+
+.student-courses {
+    border-color: var(--border-color);
+}
+
+/* Search Bar */
+
+.search-box {
+    background-color: var(--input-background);
+    border-color: var(--border-color);
+}
+
+.search-input {
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.search-input::placeholder {
+    color: var(--muted-color);
+}
+
+/* Sorting */
+
+.sort-controls label {
+    color: var(--muted-color);
+}
+
+.sort-controls select {
+    background-color: var(--input-background);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+/* Theme Toggle Button */
+
+.header-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.theme-toggle-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background-color: var(--card-color);
+    color: var(--text-color);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--page-background);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.theme-toggle-button:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.25);
+    outline-offset: 3px;
+}
+
+/* Responsive Theme Button */
+
+@media (max-width: 700px) {
+    .header-stats {
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle-button {
+        padding: 9px 12px;
+    }
+}
+
+:root[data-theme="dark"] .favorite-button {
+    background-color: #3b2533 !important;
+    border-color: #9f4563 !important;
+    color: #fb7185 !important;
+}
+
+:root[data-theme="dark"] .favorite-button.active {
+    background-color: #5b263c !important;
+    color: #fb7185 !important;
+}
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   PROFESSIONAL BLUE DASHBOARD HEADER
+======================================== */
+
+/* Light Theme Header */
+.dashboard-header {
+    background: linear-gradient(135deg, #2563a6, #174477);
+    color: #ffffff;
+    border: 1px solid #1e5288;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30, 82, 136, 0.18);
+    padding: 35px 40px;
+    transition: all 0.3s ease;
+}
+
+/* Header Title */
+.dashboard-header h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+/* Header Tagline */
+.dashboard-header p {
+    color: #dceafa;
+    font-size: 16px;
+}
+
+/* Navigation Links */
+.dashboard-header .navbar a {
+    color: #e5efff;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.dashboard-header .navbar a:hover {
+    color: #ffffff;
+}
+
+/* Header Statistics */
+.dashboard-header .header-stats > *:not(.theme-toggle-button) {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 15px;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+/* Favorite Count Text */
+.dashboard-header .header-stats > *:not(.theme-toggle-button) * {
+    color: #ffffff;
+}
+
+/* Theme Toggle Button */
+.dashboard-header .theme-toggle-button {
+    background: #ffffff;
+    color: #174477;
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.dashboard-header .theme-toggle-button:hover {
+    background: #eaf2fc;
+    color: #174477;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   PROFESSIONAL DARK THEME HEADER
+======================================== */
+
+:root[data-theme="dark"] .dashboard-header {
+    background: linear-gradient(135deg, #173454, #10263e);
+    border-color: #294966;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .dashboard-header h1 {
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .dashboard-header p {
+    color: #c6d9ed;
+}
+
+:root[data-theme="dark"] .dashboard-header .navbar a {
+    color: #dceafa;
+}
+
+:root[data-theme="dark"] .dashboard-header .navbar a:hover {
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .dashboard-header .header-stats > *:not(.theme-toggle-button) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+:root[data-theme="dark"] .dashboard-header .theme-toggle-button {
+    background: #dceafa;
+    color: #173454;
+    border-color: #dceafa;
+}
+
+:root[data-theme="dark"] .dashboard-header .theme-toggle-button:hover {
+    background: #ffffff;
+    color: #173454;
+}
+
 
 
 

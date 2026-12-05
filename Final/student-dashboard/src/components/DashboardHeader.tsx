@@ -1,6 +1,8 @@
 
 import PropTypes from "prop-types"
+import { Moon, Sun } from "lucide-react"
 import StatBadge from "./StatBadge"
+import { useTheme } from "../context/ThemeContext"
 
 type DashboardHeaderProps = {
     title: string,
@@ -10,9 +12,10 @@ type DashboardHeaderProps = {
 
 export default function DashboardHeader({ title, tagline, favoriteCount }: DashboardHeaderProps) {
 
+    let { theme, toggleTheme } = useTheme()
+
     return (
         <header className="dashboard-header">
-
             <div className="header-content">
                 <h1>{title}</h1>
                 <p>{tagline}</p>
@@ -25,19 +28,32 @@ export default function DashboardHeader({ title, tagline, favoriteCount }: Dashb
             </nav>
 
             <div className="header-stats">
+                <StatBadge label="Favorite Students" value={favoriteCount} />
 
-                <StatBadge
-                    label="Favorite Students"
-                    value={favoriteCount}
-                />
-
+                <button
+                    className="theme-toggle-button"
+                    onClick={toggleTheme}
+                    aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                    title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                >
+                    {theme === "light" ? (
+                        <>
+                            <Moon size={19} />
+                            <span>Dark Mode</span>
+                        </>
+                    ) : (
+                        <>
+                            <Sun size={19} />
+                            <span>Light Mode</span>
+                        </>
+                    )}
+                </button>
             </div>
-
         </header>
     )
 }
 
-(DashboardHeader as any).propTypes = {
+DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
     tagline: PropTypes.string.isRequired,
     favoriteCount: PropTypes.number.isRequired
