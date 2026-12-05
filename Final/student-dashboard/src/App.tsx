@@ -1,50 +1,23 @@
 
-import { useEffect, useState } from "react"
-import type { ChangeEvent } from "react"
+import { useEffect } from "react"
 import DashboardHeader from "./components/DashboardHeader"
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import LoadingSpinner from "./components/LoadingSpinner"
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
-import { students } from "./data/students"
-import type { Student } from "./types/student"
+import { useStudent } from "./context/StudentContext"
 
 export default function App() {
 
-    let [studentList, setStudentList] = useState<Student[]>([])
-    let [loading, setLoading] = useState(true)
-    let [searchQuery, setSearchQuery] = useState("")
-    let [favoriteStudentIds, setFavoriteStudentIds] = useState<string[]>([])
-    let [sortOption, setSortOption] = useState("default")
+    let {
+        studentList,
+        loading,
+        searchQuery,
+        sortOption
+    } = useStudent()
 
-    useEffect(() => {
-        function fetchStudents() {
-            setTimeout(() => {
-                setStudentList(students)
-                setLoading(false)
-            }, 1500)
-        }
-
-        fetchStudents()
-    }, [])
-
-    function updateFavoriteCount(studentId: string, isFavorite: boolean) {
-        if (isFavorite) {
-            setFavoriteStudentIds((previousIds) => {
-                if (previousIds.includes(studentId)) {
-                    return previousIds
-                }
-
-                return [...previousIds, studentId]
-            })
-        } else {
-            setFavoriteStudentIds((previousIds) =>
-                previousIds.filter((id) => id !== studentId)
-            )
-        }
-    }
-
+    // Search Students
     let filteredStudents = studentList.filter((student) => {
         return (
             student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -52,6 +25,7 @@ export default function App() {
         )
     })
 
+    // Sort Students
     let sortedStudents = [...filteredStudents]
 
     if (sortOption === "name") {
@@ -64,6 +38,7 @@ export default function App() {
         )
     }
 
+    // Update Browser Tab Title
     useEffect(() => {
         document.title = `Student Dashboard | ${filteredStudents.length} Students`
     }, [filteredStudents.length])
@@ -74,57 +49,66 @@ export default function App() {
 
     return (
         <div className="dashboard-container" id="dashboard">
+
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage and explore student information"
-                favoriteCount={favoriteStudentIds.length}
             />
 
             <main>
+
                 <section className="dashboard-stats">
-                    <StatBadge label="Total Students" value={studentList.length} />
+
+                    <StatBadge
+                        label="Total Students"
+                        value={studentList.length}
+                    />
+
                     <StatBadge
                         label="Average GPA"
-                        value={(
-                            studentList.reduce(
-                                (total, student) => total + student.gpa,
-                                0
-                            ) / studentList.length
-                        ).toFixed(2)}
+                        value={
+                            studentList.length > 0
+                                ? (
+                                    studentList.reduce(
+                                        (total, student) => total + student.gpa,
+                                        0
+                                    ) / studentList.length
+                                ).toFixed(2)
+                                : "0.00"
+                        }
                     />
+
                 </section>
 
                 <section className="students-section" id="students">
+
                     <h2>Our Students</h2>
 
-                    <SearchBar
-                        searchQuery={searchQuery}
-                        setSearchQuery={setSearchQuery}
-                    />
+                    <SearchBar />
 
-                    <SortControls
-                        sortOption={sortOption}
-                        setSortOption={setSortOption}
-                    />
+                    <SortControls />
 
                     <div className="student-list">
+
                         {sortedStudents.length > 0 ? (
                             sortedStudents.map((student) => (
                                 <StudentCard
                                     key={student.id}
                                     student={student}
-                                    isFavorite={favoriteStudentIds.includes(student.id)}
-                                    onFavoriteChange={(isFavorite) =>
-                                        updateFavoriteCount(student.id, isFavorite)
-                                    }
                                 />
                             ))
                         ) : (
-                            <p className="no-results">No students found!</p>
+                            <p className="no-results">
+                                No students found!
+                            </p>
                         )}
+
                     </div>
+
                 </section>
+
             </main>
+
         </div>
     )
 }

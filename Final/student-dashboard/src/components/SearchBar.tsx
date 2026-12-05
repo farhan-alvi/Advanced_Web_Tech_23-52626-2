@@ -1,13 +1,12 @@
+
 import type React from "react"
 import PropTypes from "prop-types"
 import { Search } from "lucide-react"
+import { useStudent } from "../context/StudentContext"
 
-type SearchBarProps = {
-    searchQuery: string,
-    setSearchQuery: (value: string) => void
-}
+export default function SearchBar() {
 
-export default function SearchBar({ searchQuery, setSearchQuery }: SearchBarProps) {
+    let { searchQuery, setSearchQuery } = useStudent()
 
     function handleSearch(event: React.ChangeEvent<HTMLInputElement>) {
         setSearchQuery(event.target.value)
@@ -40,7 +39,4 @@ export default function SearchBar({ searchQuery, setSearchQuery }: SearchBarProp
     )
 }
 
-(SearchBar as any).propTypes = {
-    searchQuery: PropTypes.string.isRequired,
-    setSearchQuery: PropTypes.func.isRequired
-}
+SearchBar.propTypes = {}

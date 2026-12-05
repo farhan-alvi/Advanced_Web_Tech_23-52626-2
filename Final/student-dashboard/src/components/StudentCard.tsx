@@ -1,31 +1,22 @@
 
-import { useEffect, useState } from "react"
 import PropTypes from "prop-types"
 import { Heart } from "lucide-react"
 import type { Student } from "../types/student"
 import CourseTag from "./CourseTag"
+import { useStudent } from "../context/StudentContext"
 
 type StudentCardProps = {
-    student: Student,
-    isFavorite: boolean,
-    onFavoriteChange: (isFavorite: boolean) => void
+    student: Student
 }
 
-export default function StudentCard({ student, isFavorite: favoriteFromApp, onFavoriteChange }: StudentCardProps) {
+export default function StudentCard({ student }: StudentCardProps) {
 
-    let [isFavorite, setIsFavorite] = useState(favoriteFromApp)
+    let { favoriteStudentIds, toggleFavorite } = useStudent()
 
-    useEffect(() => {
-        setIsFavorite(favoriteFromApp)
-    }, [favoriteFromApp])
+    let isFavorite = favoriteStudentIds.includes(student.id)
 
-    function toggleFavorite() {
-
-        let newFavoriteStatus = !isFavorite
-
-        setIsFavorite(newFavoriteStatus)
-        onFavoriteChange(newFavoriteStatus)
-
+    function handleFavorite() {
+        toggleFavorite(student.id)
     }
 
     return (
@@ -47,18 +38,18 @@ export default function StudentCard({ student, isFavorite: favoriteFromApp, onFa
                 </div>
 
                 <button
-    className={isFavorite ? "favorite-button active" : "favorite-button"}
-    onClick={toggleFavorite}
-    aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
-    title={isFavorite ? "Remove from favorites" : "Add to favorites"}
->
-    <Heart
-        size={24}
-        strokeWidth={2.2}
-        color="#e11d48"
-        fill={isFavorite ? "#e11d48" : "none"}
-    />
-</button>
+                    className={isFavorite ? "favorite-button active" : "favorite-button"}
+                    onClick={handleFavorite}
+                    aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                    title={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                >
+                    <Heart
+                        size={24}
+                        strokeWidth={2.2}
+                        color="#e11d48"
+                        fill={isFavorite ? "#e11d48" : "none"}
+                    />
+                </button>
 
             </div>
 
@@ -85,7 +76,5 @@ export default function StudentCard({ student, isFavorite: favoriteFromApp, onFa
 }
 
 (StudentCard as any).propTypes = {
-    student: PropTypes.object.isRequired,
-    isFavorite: PropTypes.bool.isRequired,
-    onFavoriteChange: PropTypes.func.isRequired
+    student: PropTypes.object.isRequired
 }

@@ -3,19 +3,21 @@ import PropTypes from "prop-types"
 import { Moon, Sun } from "lucide-react"
 import StatBadge from "./StatBadge"
 import { useTheme } from "../context/ThemeContext"
+import { useStudent } from "../context/StudentContext"
 
 type DashboardHeaderProps = {
     title: string,
-    tagline: string,
-    favoriteCount: number
+    tagline: string
 }
 
-export default function DashboardHeader({ title, tagline, favoriteCount }: DashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline }: DashboardHeaderProps) {
 
     let { theme, toggleTheme } = useTheme()
+    let { favoriteStudentIds } = useStudent()
 
     return (
         <header className="dashboard-header">
+
             <div className="header-content">
                 <h1>{title}</h1>
                 <p>{tagline}</p>
@@ -28,13 +30,25 @@ export default function DashboardHeader({ title, tagline, favoriteCount }: Dashb
             </nav>
 
             <div className="header-stats">
-                <StatBadge label="Favorite Students" value={favoriteCount} />
+
+                <StatBadge
+                    label="Favorite Students"
+                    value={favoriteStudentIds.length}
+                />
 
                 <button
                     className="theme-toggle-button"
                     onClick={toggleTheme}
-                    aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-                    title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                    aria-label={
+                        theme === "light"
+                            ? "Switch to dark mode"
+                            : "Switch to light mode"
+                    }
+                    title={
+                        theme === "light"
+                            ? "Switch to dark mode"
+                            : "Switch to light mode"
+                    }
                 >
                     {theme === "light" ? (
                         <>
@@ -48,13 +62,14 @@ export default function DashboardHeader({ title, tagline, favoriteCount }: Dashb
                         </>
                     )}
                 </button>
+
             </div>
+
         </header>
     )
 }
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-    favoriteCount: PropTypes.number.isRequired
+    tagline: PropTypes.string.isRequired
 }
