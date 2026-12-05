@@ -1,6 +1,6 @@
 
 import PropTypes from "prop-types"
-import { Heart } from "lucide-react"
+import { Heart, Trash2 } from "lucide-react"
 import type { Student } from "../types/student"
 import CourseTag from "./CourseTag"
 import { useStudent } from "../context/StudentContext"
@@ -11,12 +11,37 @@ type StudentCardProps = {
 
 export default function StudentCard({ student }: StudentCardProps) {
 
-    let { favoriteStudentIds, toggleFavorite } = useStudent()
+    let {
+        favoriteStudentIds,
+        toggleFavorite,
+        setStudentList,
+        setFavoriteStudentIds
+    } = useStudent()
 
     let isFavorite = favoriteStudentIds.includes(student.id)
 
     function handleFavorite() {
         toggleFavorite(student.id)
+    }
+
+    function handleRemove() {
+
+        let confirmRemove = window.confirm(
+            `Are you sure you want to remove ${student.name}?`
+        )
+
+        if (confirmRemove) {
+
+            setStudentList((previousStudents) =>
+                previousStudents.filter(
+                    (existingStudent) => existingStudent.id !== student.id
+                )
+            )
+
+            setFavoriteStudentIds((previousIds) =>
+                previousIds.filter((id) => id !== student.id)
+            )
+        }
     }
 
     return (
@@ -37,19 +62,32 @@ export default function StudentCard({ student }: StudentCardProps) {
                     <p>CGPA: {student.gpa}</p>
                 </div>
 
-                <button
-                    className={isFavorite ? "favorite-button active" : "favorite-button"}
-                    onClick={handleFavorite}
-                    aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
-                    title={isFavorite ? "Remove from favorites" : "Add to favorites"}
-                >
-                    <Heart
-                        size={24}
-                        strokeWidth={2.2}
-                        color="#e11d48"
-                        fill={isFavorite ? "#e11d48" : "none"}
-                    />
-                </button>
+                <div className="student-card-actions">
+
+                    <button
+                        className={isFavorite ? "favorite-button active" : "favorite-button"}
+                        onClick={handleFavorite}
+                        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                        title={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                    >
+                        <Heart
+                            size={24}
+                            strokeWidth={2.2}
+                            color="#e11d48"
+                            fill={isFavorite ? "#e11d48" : "none"}
+                        />
+                    </button>
+
+                    <button
+                        className="remove-student-button"
+                        onClick={handleRemove}
+                        aria-label={`Remove ${student.name}`}
+                        title="Remove student"
+                    >
+                        <Trash2 size={19} />
+                    </button>
+
+                </div>
 
             </div>
 

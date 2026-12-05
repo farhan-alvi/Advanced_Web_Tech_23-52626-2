@@ -6,7 +6,9 @@ import StatBadge from "./components/StatBadge"
 import LoadingSpinner from "./components/LoadingSpinner"
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
+import AddStudentForm from "./components/AddStudentForm"
 import { useStudent } from "./context/StudentContext"
+import "./App.css"
 
 export default function App() {
 
@@ -79,6 +81,8 @@ export default function App() {
                     />
 
                 </section>
+
+                <AddStudentForm />
 
                 <section className="students-section" id="students">
 
