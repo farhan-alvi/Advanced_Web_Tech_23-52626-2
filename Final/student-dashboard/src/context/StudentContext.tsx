@@ -34,9 +34,41 @@ export function StudentProvider({ children }: StudentProviderProps) {
     let [sortOption, setSortOption] = useState<SortOption>("default")
     let [favoriteStudentIds, setFavoriteStudentIds] = useState<string[]>([])
 
-    // Simulated API Fetching
+    // Load students from localStorage or simulate API fetching
     useEffect(() => {
 
+        let savedStudents = null
+
+        try {
+            savedStudents = localStorage.getItem("studentList")
+        } catch (error) {
+            console.error("Could not access localStorage:", error)
+        }
+
+        if (savedStudents !== null) {
+
+            try {
+                let parsedStudents = JSON.parse(savedStudents)
+
+                if (Array.isArray(parsedStudents)) {
+                    setStudentList(parsedStudents)
+                    setLoading(false)
+                    return
+                }
+
+            } catch (error) {
+                console.error("Could not read saved students:", error)
+            }
+
+            // Remove invalid saved data
+            try {
+                localStorage.removeItem("studentList")
+            } catch (error) {
+                console.error("Could not remove invalid saved data:", error)
+            }
+        }
+
+        // First visit: simulate API fetching
         let timer = setTimeout(() => {
             setStudentList(students)
             setLoading(false)
@@ -46,20 +78,32 @@ export function StudentProvider({ children }: StudentProviderProps) {
 
     }, [])
 
+    // Save student list whenever it changes
+    useEffect(() => {
+
+        if (loading) {
+            return
+        }
+
+        try {
+            localStorage.setItem("studentList", JSON.stringify(studentList))
+        } catch (error) {
+            console.error("Could not save students:", error)
+        }
+
+    }, [studentList, loading])
+
     // Toggle Favorite Student
     function toggleFavorite(studentId: string) {
 
-        if (favoriteStudentIds.includes(studentId)) {
+        setFavoriteStudentIds((previousIds) => {
 
-            setFavoriteStudentIds(
-                favoriteStudentIds.filter((id) => id !== studentId)
-            )
+            if (previousIds.includes(studentId)) {
+                return previousIds.filter((id) => id !== studentId)
+            }
 
-        } else {
-
-            setFavoriteStudentIds([...favoriteStudentIds, studentId])
-
-        }
+            return [...previousIds, studentId]
+        })
     }
 
     return (
