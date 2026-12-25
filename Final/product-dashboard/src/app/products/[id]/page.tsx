@@ -1,37 +1,87 @@
+"use client"
 
+import { useEffect, useState } from "react"
+import { useParams } from "next/navigation"
 import Link from "next/link"
-import { notFound } from "next/navigation"
-import { products } from "@/data/products"
+import axios from "axios"
+import api from "@/lib/axios"
+import type { Product } from "@/types/product"
 
-type ProductDetailsProps = {
-    params: Promise<{
-        id: string
-    }>
-}
+export default function ProductDetailsPage() {
+    const params = useParams<{ id: string }>()
+    const id = params.id
 
-export default async function ProductDetailsPage({
-    params
-}: ProductDetailsProps) {
-    const { id } = await params
+    const [product, setProduct] = useState<Product | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
 
-    const product = products.find(
-        (item) => item.id === Number(id)
-    )
+    useEffect(() => {
+        async function loadProduct() {
+            try {
+                setLoading(true)
+                setError("")
+
+                const response = await api.get<Product>(`/products/${id}`)
+
+                setProduct(response.data)
+            } catch (error) {
+                console.error("Failed to load product:", error)
+
+                if (axios.isAxiosError(error)) {
+                    if (error.response?.status === 404) {
+                        setError("Product not found")
+                    } else {
+                        const message = error.response?.data?.message
+
+                        setError(
+                            Array.isArray(message)
+                                ? message.join(", ")
+                                : message || "Failed to load product."
+                        )
+                    }
+                } else {
+                    setError("Something went wrong.")
+                }
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        loadProduct()
+    }, [id])
+
+    if (loading) {
+        return (
+            <main className="container">
+                <p>Loading product details...</p>
+            </main>
+        )
+    }
+
+    if (error) {
+        return (
+            <main className="container">
+                <p className="error-message">{error}</p>
+
+                <Link href="/products" className="back-link">
+                    ← Back to products
+                </Link>
+            </main>
+        )
+    }
 
     if (!product) {
-        notFound()
+        return null
     }
 
     return (
         <main className="container">
-            <section className="page-heading">
-                <h1>Product Details</h1>
-                <p>Complete information about this product.</p>
-            </section>
+            <div className="page-heading">
+                <h1>{product.name}</h1>
+                <p>Complete product information</p>
+            </div>
 
-            <section className="info-card">
-                <h2>{product.name}</h2>
-
+            <div className="info-card">
                 <div className="product-information">
                     <p>
                         <strong>Product ID:</strong> {product.id}
@@ -43,12 +93,12 @@ export default async function ProductDetailsPage({
 
                     <p>
                         <strong>Description:</strong>{" "}
-                        {product.description ?? "No description"}
+                        {product.description || "No description"}
                     </p>
 
                     <p>
-                        <strong>Price:</strong>{" "}
-                        ৳{product.price.toLocaleString("en-BD")}
+                        <strong>Price:</strong> $
+                        {Number(product.price).toFixed(2)}
                     </p>
 
                     <p>
@@ -65,18 +115,20 @@ export default async function ProductDetailsPage({
                     </p>
 
                     <p>
-                        <strong>Created At:</strong> {product.createdAt}
+                        <strong>Created At:</strong>{" "}
+                        {new Date(product.createdAt).toLocaleString()}
                     </p>
 
                     <p>
-                        <strong>Updated At:</strong> {product.updatedAt}
+                        <strong>Updated At:</strong>{" "}
+                        {new Date(product.updatedAt).toLocaleString()}
                     </p>
                 </div>
 
                 <Link href="/products" className="back-link">
                     ← Back to products
                 </Link>
-            </section>
+            </div>
         </main>
     )
 }
