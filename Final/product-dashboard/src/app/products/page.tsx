@@ -14,6 +14,7 @@ export default function ProductsPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [togglingId, setTogglingId] = useState<number | null>(null)
+    const [deletingId, setDeletingId] = useState<number | null>(null)
 
     async function loadProducts(keyword = "") {
         try {
@@ -94,6 +95,43 @@ export default function ProductsPage() {
         }
     }
 
+    async function handleDelete(productId: number, productName: string) {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${productName}"? This action cannot be undone.`
+        )
+
+        if (!confirmed) {
+            return
+        }
+
+        try {
+            setError("")
+            setDeletingId(productId)
+
+            await api.delete(`/products/${productId}`)
+
+            setProducts(currentProducts =>
+                currentProducts.filter(product => product.id !== productId)
+            )
+        } catch (error) {
+            console.error("Failed to delete product:", error)
+
+            if (axios.isAxiosError(error)) {
+                const backendMessage = error.response?.data?.message
+
+                setError(
+                    Array.isArray(backendMessage)
+                        ? backendMessage.join(", ")
+                        : backendMessage || "Failed to delete product."
+                )
+            } else {
+                setError("Something went wrong while deleting the product.")
+            }
+        } finally {
+            setDeletingId(null)
+        }
+    }
+
     const categories = Array.from(
         new Set(products.map(product => product.category))
     )
@@ -146,11 +184,11 @@ export default function ProductsPage() {
                 </div>
             </section>
 
-            {loading && <p>Loading products...</p>}
-
-            {!loading && error && (
+            {error && (
                 <p className="error-message">{error}</p>
             )}
+
+            {loading && <p>Loading products...</p>}
 
             {!loading && !error && products.length === 0 && (
                 <p>No products found.</p>
@@ -166,13 +204,32 @@ export default function ProductsPage() {
                                 type="button"
                                 className="toggle-button"
                                 onClick={() => handleToggle(product.id)}
-                                disabled={togglingId === product.id}
+                                disabled={
+                                    togglingId === product.id ||
+                                    deletingId === product.id
+                                }
                             >
                                 {togglingId === product.id
                                     ? "Updating..."
                                     : product.isActive
                                         ? "Deactivate"
                                         : "Activate"}
+                            </button>
+
+                            <button
+                                type="button"
+                                className="delete-button"
+                                onClick={() =>
+                                    handleDelete(product.id, product.name)
+                                }
+                                disabled={
+                                    deletingId === product.id ||
+                                    togglingId === product.id
+                                }
+                            >
+                                {deletingId === product.id
+                                    ? "Deleting..."
+                                    : "Delete Product"}
                             </button>
                         </div>
                     ))}
