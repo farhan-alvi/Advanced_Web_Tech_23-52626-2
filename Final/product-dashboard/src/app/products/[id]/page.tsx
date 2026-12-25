@@ -180,6 +180,13 @@ export default function ProductDetailsPage() {
                     {product.isActive ? "Deactivate Product" : "Activate Product"}
                 </button>
 
+                <Link
+    href={`/products/${id}/edit`}
+    className="edit-product-link"
+>
+    Edit Product
+</Link>
+
                 <PriceStockForm
                     key={product.id}
                     initialPrice={product.price}

@@ -582,6 +582,35 @@ a {
 
 
 
+/* ========================================
+   EDIT PRODUCT BUTTON
+======================================== */
+
+.edit-product-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin-top: 15px;
+    margin-left: 5px;
+    padding: 12px 22px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.edit-product-link:hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 
 
 
