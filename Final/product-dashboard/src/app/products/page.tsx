@@ -66,9 +66,13 @@ export default function ProductsPage() {
     return (
         <main className="container">
             <div className="page-heading">
-                <h1>All Products</h1>
-                <p>Browse and manage your product inventory.</p>
-            </div>
+    <h1>All Products</h1>
+    <p>Browse and manage your product inventory.</p>
+
+    <Link href="/products/new" className="add-product-link">
+        + Add New Product
+    </Link>
+</div>
 
             <form className="search-form" onSubmit={handleSearch}>
                 <input
