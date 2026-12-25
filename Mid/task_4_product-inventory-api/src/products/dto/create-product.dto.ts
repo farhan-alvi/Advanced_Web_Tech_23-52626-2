@@ -25,9 +25,10 @@ export class CreateProductDto {
   @Min(0.01)
   price: number;
 
+  @IsOptional()
   @IsNumber()
   @Min(0)
-  stock: number;
+  stock?: number
 
   @IsString()
   @IsNotEmpty()
