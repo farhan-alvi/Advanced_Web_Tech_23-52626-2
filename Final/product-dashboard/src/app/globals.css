@@ -475,6 +475,114 @@ a {
 
 
 
+.product-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-list-item > *:first-child {
+    flex: 1;
+}
+
+.toggle-button {
+    padding: 11px 16px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.toggle-button:hover {
+    background: var(--primary-hover);
+}
+
+.toggle-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.success-message {
+    background: #ecfccb;
+    color: #365314;
+    border: 1px solid #bef264;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+
+
+
+/* ========================================
+   CONSISTENT BUTTON STYLING
+======================================== */
+
+.product-form button,
+.price-stock-form button,
+.toggle-button,
+.search-form button,
+.add-product-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 12px 22px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.product-form button:hover,
+.price-stock-form button:hover,
+.toggle-button:hover,
+.search-form button:hover,
+.add-product-link:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.product-form button:disabled,
+.price-stock-form button:disabled,
+.toggle-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Price and Stock Form */
+
+.price-stock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.price-stock-form h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.price-stock-form button {
+    margin-top: 5px;
+}
+
+
+
+
 
 
 

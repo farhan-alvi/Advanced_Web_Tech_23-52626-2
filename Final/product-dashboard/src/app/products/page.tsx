@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useState } from "react"
@@ -12,6 +13,7 @@ export default function ProductsPage() {
     const [searchTerm, setSearchTerm] = useState("")
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const [togglingId, setTogglingId] = useState<number | null>(null)
 
     async function loadProducts(keyword = "") {
         try {
@@ -35,12 +37,12 @@ export default function ProductsPage() {
             console.error("Failed to load products:", error)
 
             if (axios.isAxiosError(error)) {
-                const message = error.response?.data?.message
+                const backendMessage = error.response?.data?.message
 
                 setError(
-                    Array.isArray(message)
-                        ? message.join(", ")
-                        : message || "Failed to load products. Please try again."
+                    Array.isArray(backendMessage)
+                        ? backendMessage.join(", ")
+                        : backendMessage || "Failed to load products."
                 )
             } else {
                 setError("Something went wrong while loading products.")
@@ -59,6 +61,39 @@ export default function ProductsPage() {
         loadProducts(searchTerm)
     }
 
+    async function handleToggle(productId: number) {
+        try {
+            setError("")
+            setTogglingId(productId)
+
+            const response = await api.patch<Product>(
+                `/products/${productId}/toggle`
+            )
+
+            setProducts(currentProducts =>
+                currentProducts.map(product =>
+                    product.id === productId ? response.data : product
+                )
+            )
+        } catch (error) {
+            console.error("Failed to toggle product:", error)
+
+            if (axios.isAxiosError(error)) {
+                const backendMessage = error.response?.data?.message
+
+                setError(
+                    Array.isArray(backendMessage)
+                        ? backendMessage.join(", ")
+                        : backendMessage || "Failed to update product status."
+                )
+            } else {
+                setError("Something went wrong while updating product status.")
+            }
+        } finally {
+            setTogglingId(null)
+        }
+    }
+
     const categories = Array.from(
         new Set(products.map(product => product.category))
     )
@@ -66,13 +101,13 @@ export default function ProductsPage() {
     return (
         <main className="container">
             <div className="page-heading">
-    <h1>All Products</h1>
-    <p>Browse and manage your product inventory.</p>
+                <h1>All Products</h1>
+                <p>Browse and manage your product inventory.</p>
 
-    <Link href="/products/new" className="add-product-link">
-        + Add New Product
-    </Link>
-</div>
+                <Link href="/products/new" className="add-product-link">
+                    + Add New Product
+                </Link>
+            </div>
 
             <form className="search-form" onSubmit={handleSearch}>
                 <input
@@ -121,13 +156,25 @@ export default function ProductsPage() {
                 <p>No products found.</p>
             )}
 
-            {!loading && !error && products.length > 0 && (
+            {!loading && products.length > 0 && (
                 <div className="product-grid">
                     {products.map(product => (
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                        />
+                        <div className="product-list-item" key={product.id}>
+                            <ProductCard product={product} />
+
+                            <button
+                                type="button"
+                                className="toggle-button"
+                                onClick={() => handleToggle(product.id)}
+                                disabled={togglingId === product.id}
+                            >
+                                {togglingId === product.id
+                                    ? "Updating..."
+                                    : product.isActive
+                                        ? "Deactivate"
+                                        : "Activate"}
+                            </button>
+                        </div>
                     ))}
                 </div>
             )}
