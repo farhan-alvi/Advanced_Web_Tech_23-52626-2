@@ -42,9 +42,11 @@ export default function ProductForm({
     )
     const [submitting, setSubmitting] = useState(false)
 
-    const labelStyles = "mb-2 block text-sm font-semibold text-gray-700"
+    const labelStyles =
+        "mb-2 block text-sm font-semibold text-gray-700"
+
     const inputStyles =
-        "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20"
+        "w-full min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20"
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -77,93 +79,96 @@ export default function ProductForm({
     return (
         <form
             onSubmit={handleSubmit}
-            className="flex w-full flex-col gap-6"
+            className="flex w-full flex-col gap-5 sm:gap-6"
         >
-            {/* Product Name */}
-            <div>
-                <label htmlFor="name" className={labelStyles}>
-                    Product Name
-                </label>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
 
-                <input
-                    id="name"
-                    type="text"
-                    value={name}
-                    onChange={event => setName(event.target.value)}
-                    placeholder="Enter product name"
-                    className={inputStyles}
-                    required
-                />
-            </div>
+                {/* Product Name */}
+                <div className="sm:col-span-2 min-w-0">
+                    <label htmlFor="name" className={labelStyles}>
+                        Product Name
+                    </label>
 
-            {/* Description */}
-            <div>
-                <label htmlFor="description" className={labelStyles}>
-                    Description (Optional)
-                </label>
+                    <input
+                        id="name"
+                        type="text"
+                        value={name}
+                        onChange={event => setName(event.target.value)}
+                        placeholder="Enter product name"
+                        className={inputStyles}
+                        required
+                    />
+                </div>
 
-                <textarea
-                    id="description"
-                    value={description}
-                    onChange={event => setDescription(event.target.value)}
-                    placeholder="Enter product description"
-                    rows={4}
-                    className={inputStyles}
-                />
-            </div>
+                {/* Description */}
+                <div className="sm:col-span-2 min-w-0">
+                    <label htmlFor="description" className={labelStyles}>
+                        Description (Optional)
+                    </label>
 
-            {/* Price */}
-            <div>
-                <label htmlFor="price" className={labelStyles}>
-                    Price
-                </label>
+                    <textarea
+                        id="description"
+                        value={description}
+                        onChange={event => setDescription(event.target.value)}
+                        placeholder="Enter product description"
+                        rows={4}
+                        className={`${inputStyles} resize-y`}
+                    />
+                </div>
 
-                <input
-                    id="price"
-                    type="number"
-                    value={price}
-                    onChange={event => setPrice(event.target.value)}
-                    placeholder="Enter price"
-                    min="0"
-                    step="0.01"
-                    className={inputStyles}
-                    required
-                />
-            </div>
+                {/* Price */}
+                <div className="min-w-0">
+                    <label htmlFor="price" className={labelStyles}>
+                        Price
+                    </label>
 
-            {/* Stock */}
-            <div>
-                <label htmlFor="stock" className={labelStyles}>
-                    Stock (Optional)
-                </label>
+                    <input
+                        id="price"
+                        type="number"
+                        value={price}
+                        onChange={event => setPrice(event.target.value)}
+                        placeholder="Enter price"
+                        min="0"
+                        step="0.01"
+                        className={inputStyles}
+                        required
+                    />
+                </div>
 
-                <input
-                    id="stock"
-                    type="number"
-                    value={stock}
-                    onChange={event => setStock(event.target.value)}
-                    placeholder="Enter stock quantity"
-                    min="0"
-                    step="1"
-                    className={inputStyles}
-                />
-            </div>
+                {/* Stock */}
+                <div className="min-w-0">
+                    <label htmlFor="stock" className={labelStyles}>
+                        Stock (Optional)
+                    </label>
 
-            {/* Category */}
-            <div>
-                <label htmlFor="category" className={labelStyles}>
-                    Category
-                </label>
+                    <input
+                        id="stock"
+                        type="number"
+                        value={stock}
+                        onChange={event => setStock(event.target.value)}
+                        placeholder="Enter stock quantity"
+                        min="0"
+                        step="1"
+                        className={inputStyles}
+                    />
+                </div>
 
-                <input
-                    id="category"
-                    type="text"
-                    value={category}
-                    onChange={event => setCategory(event.target.value)}
-                    placeholder="e.g. Electronics"
-                    className={inputStyles}
-                    required
-                />
+                {/* Category */}
+                <div className="min-w-0 sm:col-span-2">
+                    <label htmlFor="category" className={labelStyles}>
+                        Category
+                    </label>
+
+                    <input
+                        id="category"
+                        type="text"
+                        value={category}
+                        onChange={event => setCategory(event.target.value)}
+                        placeholder="e.g. Electronics"
+                        className={inputStyles}
+                        required
+                    />
+                </div>
             </div>
 
             {/* Active Status */}
@@ -185,11 +190,12 @@ export default function ProductForm({
             </div>
 
             {/* Submit Button */}
-            <div className="pt-2">
+            <div className="pt-1">
                 <Button
                     type="submit"
                     variant="primary"
                     disabled={submitting}
+                    className="w-full sm:w-auto"
                 >
                     {submitting ? "Saving..." : submitLabel}
                 </Button>
