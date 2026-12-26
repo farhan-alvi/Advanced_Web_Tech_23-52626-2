@@ -20,35 +20,7 @@ export default function ProductDetailsPage() {
     const [message, setMessage] = useState("")
     const [toggling, setToggling] = useState(false)
 
-    async function loadProduct() {
-        try {
-            setLoading(true)
-            setError("")
-
-            const response = await api.get<Product>(`/products/${id}`)
-            setProduct(response.data)
-        } catch (error) {
-            console.error("Failed to load product:", error)
-
-            if (axios.isAxiosError(error)) {
-                if (error.response?.status === 404) {
-                    setError("Product not found")
-                } else {
-                    const backendMessage = error.response?.data?.message
-
-                    setError(
-                        Array.isArray(backendMessage)
-                            ? backendMessage.join(", ")
-                            : backendMessage || "Failed to load product."
-                    )
-                }
-            } else {
-                setError("Something went wrong.")
-            }
-        } finally {
-            setLoading(false)
-        }
-    }
+    
 
     useEffect(() => {
     let ignore = false

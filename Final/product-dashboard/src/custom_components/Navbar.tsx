@@ -5,6 +5,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import Button from "@/custom_components/Button"
+import ThemeToggle from "@/custom_components/ThemeToggle"
 
 export default function Navbar() {
     const pathname = usePathname()
@@ -30,19 +31,16 @@ export default function Navbar() {
     }
 
     return (
-        <nav className="sticky top-0 z-50 border-b border-[#e4e8e1] bg-white shadow-sm">
+        <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
             <div className="mx-auto flex min-h-[72px] max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:min-h-[82px] sm:px-6 sm:py-4">
-
-                {/* Logo */}
                 <Link
                     href="/"
                     onClick={closeMenu}
-                    className="shrink-0 !text-[#3f6212] text-2xl font-bold tracking-tight transition-colors hover:!text-[#365314] sm:text-[27px]"
+                    className="shrink-0 !text-[#3f6212] dark:!text-white text-2xl font-bold tracking-tight transition-colors hover:!text-[#365314] dark:hover:!text-lime-300 sm:text-[27px]"
                 >
                     ProductHub
                 </Link>
 
-                {/* Desktop Navigation */}
                 <div className="hidden items-center gap-6 md:flex lg:gap-8">
                     {navLinks.map(link => (
                         <Link
@@ -50,8 +48,8 @@ export default function Navbar() {
                             href={link.href}
                             className={`text-sm transition-colors ${
                                 isActive(link.href)
-                                    ? "font-bold !text-[#3f6212]"
-                                    : "font-medium text-gray-600 hover:!text-[#3f6212]"
+                                    ? "font-bold text-brand"
+                                    : "font-medium text-gray-600 hover:text-brand dark:text-gray-300"
                             }`}
                         >
                             {link.name}
@@ -59,22 +57,24 @@ export default function Navbar() {
                     ))}
                 </div>
 
-                {/* Mobile Menu Button */}
-                <Button
-                    type="button"
-                    variant="secondary"
-                    className="shrink-0 px-3 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm md:hidden"
-                    onClick={() => setMenuOpen(!menuOpen)}
-                    aria-label="Toggle navigation menu"
-                    aria-expanded={menuOpen}
-                >
-                    {menuOpen ? "Close ✕" : "Menu ☰"}
-                </Button>
+                <div className="flex items-center gap-2">
+                    <ThemeToggle />
+
+                    <Button
+                        type="button"
+                        variant="secondary"
+                        className="shrink-0 px-3 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm md:hidden"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={menuOpen}
+                    >
+                        {menuOpen ? "Close ✕" : "Menu ☰"}
+                    </Button>
+                </div>
             </div>
 
-            {/* Mobile Navigation */}
             {menuOpen && (
-                <div className="border-t border-gray-200 bg-white px-4 py-4 shadow-md sm:px-6 md:hidden">
+                <div className="border-t border-gray-200 bg-white px-4 py-4 shadow-md dark:border-gray-700 dark:bg-gray-900 sm:px-6 md:hidden">
                     <div className="mx-auto flex max-w-[1200px] flex-col gap-2">
                         {navLinks.map(link => (
                             <Link
@@ -83,8 +83,8 @@ export default function Navbar() {
                                 onClick={closeMenu}
                                 className={`rounded-lg px-4 py-3 text-sm transition-colors ${
                                     isActive(link.href)
-                                        ? "bg-lime-100 font-bold !text-[#365314]"
-                                        : "font-medium text-gray-600 hover:bg-gray-100 hover:!text-[#3f6212]"
+                                        ? "bg-lime-100 font-bold text-brand-dark dark:bg-lime-950 dark:text-lime-300"
+                                        : "font-medium text-gray-600 hover:bg-gray-100 hover:text-brand dark:text-gray-300 dark:hover:bg-gray-800"
                                 }`}
                             >
                                 {link.name}

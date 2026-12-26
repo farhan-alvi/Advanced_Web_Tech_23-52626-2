@@ -1,6 +1,8 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --color-brand: #3f6212;
     --color-brand-dark: #365314;
@@ -806,4 +808,118 @@ a.add-product-link:hover {
     background-color: #3f6212 !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
+}
+
+
+
+/* ================================
+   DARK MODE
+================================ */
+
+.dark {
+    color-scheme: dark;
+
+    --primary-color: #a3e635;
+    --primary-hover: #bef264;
+    --page-background: #111827;
+    --card-background: #1f2937;
+    --border-color: #374151;
+    --text-color: #f3f4f6;
+    --muted-color: #9ca3af;
+    --category-background: #365314;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark body {
+    background-color: var(--page-background);
+    color: var(--text-color);
+}
+
+/* Legacy page classes */
+
+.dark .container {
+    color: var(--text-color);
+}
+
+.dark .page-heading h1,
+.dark .info-card h2,
+.dark .not-found h1,
+.dark .not-found h2 {
+    color: #f9fafb;
+}
+
+.dark .page-heading p,
+.dark .info-card p,
+.dark .not-found p {
+    color: #d1d5db;
+}
+
+.dark .info-card,
+.dark .stat-card {
+    background-color: var(--card-background);
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.dark .stat-card h2 {
+    color: #a3e635;
+}
+
+.dark .stat-card p {
+    color: #d1d5db;
+}
+
+.dark .back-link {
+    color: #a3e635;
+}
+
+.dark .error-message {
+    background-color: #450a0a;
+    border-color: #991b1b;
+    color: #fecaca;
+}
+
+/* Tailwind neutral utility compatibility */
+
+.dark .bg-white {
+    background-color: #1f2937;
+}
+
+.dark .bg-gray-50 {
+    background-color: #111827;
+}
+
+.dark .bg-gray-100 {
+    background-color: #374151;
+}
+
+.dark .bg-gray-200 {
+    background-color: #4b5563;
+}
+
+.dark .text-gray-900 {
+    color: #f9fafb;
+}
+
+.dark .text-gray-800 {
+    color: #f3f4f6;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-600 {
+    color: #d1d5db;
+}
+
+.dark .text-gray-500 {
+    color: #9ca3af;
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+    border-color: #374151;
+}
+
+.dark .divide-gray-100 > :not(:last-child) {
+    border-color: #374151;
 }

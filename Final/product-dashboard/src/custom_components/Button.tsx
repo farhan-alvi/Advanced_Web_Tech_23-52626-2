@@ -26,7 +26,7 @@ export default function Button({
         primary:
             "bg-brand text-white shadow-sm hover:bg-brand-dark hover:shadow-md",
         secondary:
-            "border border-gray-300 bg-white text-gray-800 hover:border-gray-400 hover:bg-gray-100",
+            "border border-gray-300 bg-white text-gray-800 hover:border-gray-400 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700",
         danger:
             "bg-red-600 text-white shadow-sm hover:bg-red-700 hover:shadow-md"
     }
