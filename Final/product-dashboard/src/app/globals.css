@@ -1,6 +1,12 @@
 
 @import "tailwindcss";
 
+@theme {
+    --color-brand: #3f6212;
+    --color-brand-dark: #365314;
+    --color-brand-light: #ecfccb;
+}
+
 /*
 
 :root {
@@ -39,8 +45,6 @@
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
@@ -652,3 +656,154 @@ a {
 
 
 
+/* ========================================
+   PRODUCTHUB NAVBAR BRANDING
+======================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 82px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 82px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    color: var(--primary-color) !important;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navbar-logo:hover {
+    color: var(--primary-hover) !important;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    color: var(--muted-color) !important;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active-link {
+    color: var(--primary-color) !important;
+}
+
+.nav-link.active-link {
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        min-height: 72px;
+        padding: 14px 20px;
+    }
+
+    .navbar-logo {
+        font-size: 26px;
+    }
+
+    .navbar-links {
+        gap: 18px;
+    }
+}
+
+
+
+
+
+
+/* ========================================
+   BRAND COLOUR FIXES
+======================================== */
+
+.navbar-logo {
+    color: #3f6212 !important;
+}
+
+.navbar-logo:hover {
+    color: #365314 !important;
+}
+
+
+
+
+
+
+
+
+.add-product-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px !important;
+    background-color: #3f6212 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-shadow: 0 3px 8px rgba(63, 98, 18, 0.15);
+    transition: all 0.2s ease;
+}
+
+.add-product-link:hover {
+    background-color: #365314 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(63, 98, 18, 0.22);
+}
+
+
+
+
+
+
+/* ========================================
+   FINAL PRODUCTHUB BRAND COLOUR FIX
+======================================== */
+
+a.navbar-logo,
+nav a[href="/"].navbar-logo {
+    color: #3f6212 !important;
+    -webkit-text-fill-color: #3f6212 !important;
+}
+
+a.navbar-logo:hover {
+    color: #365314 !important;
+    -webkit-text-fill-color: #365314 !important;
+}
+
+a.add-product-link,
+a.add-product-link:visited,
+a.add-product-link:hover {
+    background-color: #3f6212 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}

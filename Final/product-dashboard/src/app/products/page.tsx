@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import Link from "next/link"
 import ProductCard from "@/custom_components/ProductCard"
+import Button from "@/custom_components/Button"
 import api from "@/lib/axios"
 import type { Product } from "@/types/product"
 
@@ -54,7 +55,43 @@ export default function ProductsPage() {
     }
 
     useEffect(() => {
-        loadProducts()
+        let ignore = false
+
+        async function fetchInitialProducts() {
+            try {
+                const response = await api.get<Product[]>("/products")
+
+                if (!ignore) {
+                    setProducts(response.data)
+                }
+            } catch (error) {
+                console.error("Failed to load products:", error)
+
+                if (!ignore) {
+                    if (axios.isAxiosError(error)) {
+                        const backendMessage = error.response?.data?.message
+
+                        setError(
+                            Array.isArray(backendMessage)
+                                ? backendMessage.join(", ")
+                                : backendMessage || "Failed to load products."
+                        )
+                    } else {
+                        setError("Something went wrong while loading products.")
+                    }
+                }
+            } finally {
+                if (!ignore) {
+                    setLoading(false)
+                }
+            }
+        }
+
+        fetchInitialProducts()
+
+        return () => {
+            ignore = true
+        }
     }, [])
 
     function handleSearch(event: React.FormEvent<HTMLFormElement>) {
@@ -137,46 +174,69 @@ export default function ProductsPage() {
     )
 
     return (
-        <main className="container">
-            <div className="page-heading">
-                <h1>All Products</h1>
-                <p>Browse and manage your product inventory.</p>
+        <main className="mx-auto min-h-screen max-w-[1200px] px-5 py-10 sm:px-6 lg:px-8">
+            {/* Page Heading */}
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+                        All Products
+                    </h1>
 
-                <Link href="/products/new" className="add-product-link">
+                    <p className="mt-2 text-gray-500">
+                        Browse and manage your product inventory.
+                    </p>
+                </div>
+
+                <Link
+                    href="/products/new"
+                    className="inline-flex items-center justify-center rounded-lg bg-[#3f6212] px-5 py-3 text-sm font-semibold !text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#365314] hover:shadow-md"
+                >
                     + Add New Product
                 </Link>
             </div>
 
-            <form className="search-form" onSubmit={handleSearch}>
+            {/* Search */}
+            <form
+                onSubmit={handleSearch}
+                className="mb-8 flex flex-col gap-3 sm:flex-row"
+            >
                 <input
                     type="text"
                     value={searchTerm}
                     onChange={event => setSearchTerm(event.target.value)}
                     placeholder="Search products by name or keyword..."
+                    className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#3f6212] focus:ring-2 focus:ring-lime-100"
                 />
 
-                <button type="submit">Search</button>
+                <Button type="submit" disabled={loading}>
+                    Search
+                </Button>
 
-                <button
+                <Button
                     type="button"
+                    variant="secondary"
                     onClick={() => {
                         setSearchTerm("")
                         loadProducts()
                     }}
+                    disabled={loading}
                 >
                     Clear
-                </button>
+                </Button>
             </form>
 
-            <section className="category-section">
-                <h2>Browse by Category</h2>
+            {/* Categories */}
+            <section className="mb-8">
+                <h2 className="mb-4 text-xl font-bold text-gray-900">
+                    Browse by Category
+                </h2>
 
-                <div className="category-list">
+                <div className="flex flex-wrap gap-3">
                     {categories.map(category => (
                         <Link
                             key={category}
                             href={`/products/category/${encodeURIComponent(category)}`}
-                            className="category-link"
+                            className="rounded-full bg-lime-100 px-4 py-2 text-sm font-semibold !text-[#3f6212] transition-colors hover:bg-[#3f6212] hover:!text-white"
                         >
                             {category}
                         </Link>
@@ -184,53 +244,93 @@ export default function ProductsPage() {
                 </div>
             </section>
 
+            {/* Error Message */}
             {error && (
-                <p className="error-message">{error}</p>
+                <div
+                    role="alert"
+                    className="mb-6 rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700"
+                >
+                    {error}
+                </div>
             )}
 
-            {loading && <p>Loading products...</p>}
+            {/* Loading Skeletons */}
+            {loading && (
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({ length: 6 }).map((_, index) => (
+                        <div
+                            key={index}
+                            className="animate-pulse rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+                        >
+                            <div className="mb-5 h-6 w-24 rounded-full bg-gray-200" />
+                            <div className="mb-3 h-6 w-3/4 rounded bg-gray-200" />
+                            <div className="mb-2 h-4 w-full rounded bg-gray-200" />
+                            <div className="mb-6 h-4 w-2/3 rounded bg-gray-200" />
+                            <div className="mb-5 h-6 w-1/2 rounded bg-gray-200" />
+                            <div className="h-4 w-28 rounded bg-gray-200" />
+                        </div>
+                    ))}
+                </div>
+            )}
 
+            {/* Empty State */}
             {!loading && !error && products.length === 0 && (
-                <p>No products found.</p>
+                <div className="rounded-xl border border-gray-200 bg-white px-5 py-12 text-center">
+                    <h2 className="text-lg font-semibold text-gray-800">
+                        No products found
+                    </h2>
+
+                    <p className="mt-2 text-sm text-gray-500">
+                        Try another search or add a new product.
+                    </p>
+                </div>
             )}
 
+            {/* Product Grid */}
             {!loading && products.length > 0 && (
-                <div className="product-grid">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {products.map(product => (
-                        <div className="product-list-item" key={product.id}>
+                        <div
+                            key={product.id}
+                            className="flex flex-col gap-3"
+                        >
                             <ProductCard product={product} />
 
-                            <button
-                                type="button"
-                                className="toggle-button"
-                                onClick={() => handleToggle(product.id)}
-                                disabled={
-                                    togglingId === product.id ||
-                                    deletingId === product.id
-                                }
-                            >
-                                {togglingId === product.id
-                                    ? "Updating..."
-                                    : product.isActive
-                                        ? "Deactivate"
-                                        : "Activate"}
-                            </button>
+                            <div className="flex flex-wrap gap-2">
+                                <Button
+                                    type="button"
+                                    variant="secondary"
+                                    className="flex-1"
+                                    onClick={() => handleToggle(product.id)}
+                                    disabled={
+                                        togglingId === product.id ||
+                                        deletingId === product.id
+                                    }
+                                >
+                                    {togglingId === product.id
+                                        ? "Updating..."
+                                        : product.isActive
+                                            ? "Deactivate"
+                                            : "Activate"}
+                                </Button>
 
-                            <button
-                                type="button"
-                                className="delete-button"
-                                onClick={() =>
-                                    handleDelete(product.id, product.name)
-                                }
-                                disabled={
-                                    deletingId === product.id ||
-                                    togglingId === product.id
-                                }
-                            >
-                                {deletingId === product.id
-                                    ? "Deleting..."
-                                    : "Delete Product"}
-                            </button>
+                                <Button
+                                    type="button"
+                                    variant="danger"
+                                    className="flex-1"
+                                    onClick={() =>
+                                        handleDelete(product.id, product.name)
+                                    }
+                                    disabled={
+                                        deletingId === product.id ||
+                                        togglingId === product.id
+                                    }
+                                >
+                                    {deletingId === product.id
+                                        ? "Deleting..."
+                                        : "Delete"}
+                                </Button>
+                            </div>
                         </div>
                     ))}
                 </div>
