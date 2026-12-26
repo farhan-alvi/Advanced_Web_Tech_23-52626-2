@@ -8,7 +8,7 @@ ProductHub provides an intuitive interface for managing products, monitoring sto
 
 ## Project Overview
 
-**ProductHub** is a full-stack product inventory management application developed as part of the Advanced Web Technologies laboratory coursework.
+**ProductHub** is a full-stack product inventory management application developed as part of the Advanced Programming in Web Technologies lab task.
 
 The application communicates with a NestJS backend through RESTful APIs using Axios. It supports complete product management operations, including creating, viewing, updating, activating, deactivating, and deleting products.
 
