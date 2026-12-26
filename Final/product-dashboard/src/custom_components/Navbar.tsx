@@ -12,11 +12,12 @@ export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false)
 
     const navLinks = [
-        { name: "Home", href: "/" },
-        { name: "Products", href: "/products" },
-        { name: "About", href: "/about" },
-        { name: "Help", href: "/help" }
-    ]
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products" },
+    { name: "Rendering", href: "/rendering" },
+    { name: "About", href: "/about" },
+    { name: "Help", href: "/help" }
+]
 
     function isActive(href: string) {
         if (href === "/") {
