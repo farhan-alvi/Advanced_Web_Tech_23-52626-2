@@ -282,11 +282,11 @@ export default function ProductDetailsPage() {
 </Button>
 
                     <Link
-                        href={`/products/${id}/edit`}
-                        className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark hover:shadow-md"
-                    >
-                        Edit Product
-                    </Link>
+    href={`/products/${id}/edit`}
+    className="edit-product-link !text-white"
+>
+    Edit Product
+</Link>
                 </div>
 
                 {/* Price and Stock Form */}
