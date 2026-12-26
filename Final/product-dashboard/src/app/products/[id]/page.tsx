@@ -18,6 +18,7 @@ export default function ProductDetailsPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [message, setMessage] = useState("")
+    const [toggling, setToggling] = useState(false)
 
     async function loadProduct() {
         try {
@@ -125,32 +126,35 @@ export default function ProductDetailsPage() {
     }
 
     async function handleToggle() {
-        try {
-            setError("")
-            setMessage("")
+    try {
+        setError("")
+        setMessage("")
+        setToggling(true)
 
-            const response = await api.patch<Product>(
-                `/products/${id}/toggle`
+        const response = await api.patch<Product>(
+            `/products/${id}/toggle`
+        )
+
+        setProduct(response.data)
+        setMessage("Product status updated successfully.")
+    } catch (error) {
+        console.error("Failed to toggle product status:", error)
+
+        if (axios.isAxiosError(error)) {
+            const backendMessage = error.response?.data?.message
+
+            setError(
+                Array.isArray(backendMessage)
+                    ? backendMessage.join(", ")
+                    : backendMessage || "Failed to update product status."
             )
-
-            setProduct(response.data)
-            setMessage("Product status updated successfully.")
-        } catch (error) {
-            console.error("Failed to toggle product status:", error)
-
-            if (axios.isAxiosError(error)) {
-                const backendMessage = error.response?.data?.message
-
-                setError(
-                    Array.isArray(backendMessage)
-                        ? backendMessage.join(", ")
-                        : backendMessage || "Failed to update product status."
-                )
-            } else {
-                setError("Something went wrong.")
-            }
+        } else {
+            setError("Something went wrong.")
         }
+    } finally {
+        setToggling(false)
     }
+}
 
     if (loading) {
         return (
@@ -293,15 +297,17 @@ export default function ProductDetailsPage() {
                 {/* Product Actions */}
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-6">
                     <Button
-                        type="button"
-                        size="small"
-                        variant="secondary"
-                        onClick={handleToggle}
-                    >
-                        {product.isActive
-                            ? "Deactivate Product"
-                            : "Activate Product"}
-                    </Button>
+    type="button"
+    variant="secondary"
+    onClick={handleToggle}
+    disabled={toggling}
+>
+    {toggling
+        ? "Updating..."
+        : product.isActive
+            ? "Deactivate Product"
+            : "Activate Product"}
+</Button>
 
                     <Link
                         href={`/products/${id}/edit`}
